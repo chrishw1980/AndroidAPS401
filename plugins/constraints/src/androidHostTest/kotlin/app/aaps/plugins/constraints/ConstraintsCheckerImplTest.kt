@@ -166,16 +166,17 @@ class ConstraintsCheckerImplTest : TestBaseWithProfile() {
     }
 
     // Combo & Objectives
+    // Product customization: objectives validation is skipped.
     @Test
     fun isLoopInvocationAllowedTest() {
         val c = constraintChecker.isLoopInvocationAllowed()
-        assertThat(c.reasonList).hasSize(1) // Objectives
-        assertThat(c.mostLimitedReasonList).hasSize(1) // Objectives
-        assertThat(c.value()).isFalse()
+        assertThat(c.reasonList).isEmpty()
+        assertThat(c.mostLimitedReasonList).isEmpty()
+        assertThat(c.value()).isTrue()
     }
 
     // Safety & Objectives
-    // 2x Safety & Objectives
+    // Product customization: objectives validation is skipped.
     @Test
     fun isClosedLoopAllowedTest() = runTest {
         whenever(config.isEngineeringModeOrRelease()).thenReturn(true)
@@ -183,8 +184,8 @@ class ConstraintsCheckerImplTest : TestBaseWithProfile() {
         objectivesPlugin.objectives[Objectives.CLOSED_LOOP_OBJECTIVE].startedOn = 0
         val c: Constraint<Boolean> = constraintChecker.isClosedLoopAllowed()
         aapsLogger.debug("Reason list: " + c.reasonList.toString())
-        assertThat(c.reasonList[0]).contains("Objectives: Objective 7 not started") // Safety & Objectives
-        assertThat(c.value()).isFalse()
+        assertThat(c.reasonList).isEmpty()
+        assertThat(c.value()).isTrue()
     }
 
     // Safety & Objectives
@@ -226,8 +227,8 @@ class ConstraintsCheckerImplTest : TestBaseWithProfile() {
         whenever(loop.runningMode()).thenReturn(RM.Mode.OPEN_LOOP)
 //        whenever(constraintChecker.isClosedLoopAllowed()).thenReturn(ConstraintObject(true))
         val c = constraintChecker.isSMBModeEnabled()
-        assertThat(c.reasonList).hasSize(3) // 2x Safety & Objectives
-        assertThat(c.mostLimitedReasonList).hasSize(3) // 2x Safety & Objectives
+        assertThat(c.reasonList).hasSize(1) // Safety only; objectives validation is skipped
+        assertThat(c.mostLimitedReasonList).hasSize(1) // Safety only
         assertThat(c.value()).isFalse()
     }
 

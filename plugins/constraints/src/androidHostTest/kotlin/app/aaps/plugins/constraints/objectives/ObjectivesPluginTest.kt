@@ -74,27 +74,29 @@ class ObjectivesPluginTest : TestBaseWithProfile() {
         runBlocking { objectivesPlugin.onStart() }
     }
 
-    @Test fun notStartedObjectivesShouldLimitLoopInvocation() {
+    // Product customization: objectives validation is skipped, so unfinished objectives do not
+    // restrict loop invocation / LGS / closed loop / SMB / automation.
+    @Test fun notStartedObjectivesDoNotLimitLoopInvocation() {
         objectivesPlugin.objectives[Objectives.FIRST_OBJECTIVE].startedOn = 0
         val c = objectivesPlugin.isLoopInvocationAllowed(ConstraintObject(true, aapsLogger))
-        assertThat(c.getReasons()).isEqualTo("Objectives: Objective 1 not started")
-        assertThat(c.value()).isFalse()
+        assertThat(c.getReasons()).isEmpty()
+        assertThat(c.value()).isTrue()
         objectivesPlugin.objectives[Objectives.FIRST_OBJECTIVE].startedOn = dateUtil.now()
     }
 
-    @Test fun notStartedObjective5ShouldForceLgs() {
+    @Test fun notStartedObjective5DoesNotForceLgs() {
         objectivesPlugin.objectives[Objectives.LGS_OBJECTIVE].startedOn = 1
         objectivesPlugin.objectives[Objectives.LGS_OBJECTIVE].accomplishedOn = 0
         val c = objectivesPlugin.isLgsForced(ConstraintObject(false, aapsLogger))
-        assertThat(c.getReasons()).contains("Objective 6 not finished")
-        assertThat(c.value()).isTrue()
+        assertThat(c.getReasons()).isEmpty()
+        assertThat(c.value()).isFalse()
     }
 
-    @Test fun notStartedObjective6ShouldLimitClosedLoop() = runTest {
+    @Test fun notStartedObjective6DoesNotLimitClosedLoop() = runTest {
         objectivesPlugin.objectives[Objectives.CLOSED_LOOP_OBJECTIVE].startedOn = 0
         val c = objectivesPlugin.isClosedLoopAllowed(ConstraintObject(true, aapsLogger))
-        assertThat(c.getReasons()).contains("Objective 7 not started")
-        assertThat(c.value()).isFalse()
+        assertThat(c.getReasons()).isEmpty()
+        assertThat(c.value()).isTrue()
     }
 
     @Test fun notStartedObjective8ShouldLimitAutosensMode() {
@@ -104,10 +106,10 @@ class ObjectivesPluginTest : TestBaseWithProfile() {
         assertThat(c.value()).isFalse()
     }
 
-    @Test fun notStartedObjective10ShouldLimitSMBMode() = runTest {
+    @Test fun notStartedObjective10DoesNotLimitSMBMode() = runTest {
         objectivesPlugin.objectives[Objectives.SMB_OBJECTIVE].startedOn = 0
         val c = objectivesPlugin.isSMBModeEnabled(ConstraintObject(true, aapsLogger))
-        assertThat(c.getReasons()).contains("Objective 9 not started")
-        assertThat(c.value()).isFalse()
+        assertThat(c.getReasons()).isEmpty()
+        assertThat(c.value()).isTrue()
     }
 }

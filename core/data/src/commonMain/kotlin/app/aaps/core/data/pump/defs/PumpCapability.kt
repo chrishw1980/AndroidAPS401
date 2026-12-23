@@ -26,7 +26,10 @@ enum class PumpCapability {
     // Refill: users asked for Prime/Fill. The pump can be detached from the base plate, so the prime can go into the air.
     // It is a PRIMING bolus and adds no IOB, so a prime while the pump is attached is insulin the loop does not see.
     // No TDD: the driver cannot read daily totals from the pump (loadTDDs always failed), so AAPS counts them itself.
-    EquilCapabilities(arrayOf(Capability.Bolus, Capability.ExtendedBolus, Capability.TempBasal, Capability.BasalProfileSet, Capability.Refill));
+    EquilCapabilities(arrayOf(Capability.Bolus, Capability.ExtendedBolus, Capability.TempBasal, Capability.BasalProfileSet, Capability.Refill)),
+
+    // IPELE: same as Dana with history, plus manual TDD load
+    IpeleWithHistoryCapabilities(arrayOf(Capability.Bolus, Capability.ExtendedBolus, Capability.TempBasal, Capability.BasalProfileSet, Capability.Refill, Capability.ReplaceBattery, Capability.TDD, Capability.ManualTDDLoad));
 
     var children: ArrayList<Capability> = ArrayList()
 

@@ -26,6 +26,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -97,6 +98,7 @@ import app.aaps.core.utils.isRunningRealPumpTest
 import app.aaps.implementation.androidNotification.AlarmNotificationManager
 import app.aaps.implementation.plugin.PluginPermissionsImpl
 import app.aaps.implementation.protection.BiometricCheck
+import app.aaps.keys.PolicyBooleanNonKey
 import app.aaps.plugins.automation.AutomationRuntime
 import app.aaps.plugins.configuration.setupwizard.SWDefinition
 import app.aaps.plugins.source.DexcomPlugin
@@ -131,6 +133,7 @@ import app.aaps.ui.compose.stats.viewmodels.StatsViewModel
 import app.aaps.ui.compose.tempTarget.TempTargetManagementViewModel
 import app.aaps.ui.compose.treatments.viewmodels.TreatmentsViewModel
 import app.aaps.ui.compose.treatmentsSheet.TreatmentViewModel
+import app.aaps.utils.PolicyDialog
 import app.aaps.ui.search.BuiltInSearchables
 import app.aaps.ui.search.SearchIndexEntry
 import app.aaps.ui.search.SearchViewModel
@@ -302,7 +305,18 @@ class ComposeMainActivity : MetroAppCompatActivity() {
         observePreferences()
 
         setContent {
-            MainContent()
+            var showPolicy by remember { mutableStateOf(preferences.get(PolicyBooleanNonKey.FirstStartPolicy)) }
+            if (showPolicy) {
+                PolicyDialog(
+                    onAccepted = {
+                        preferences.put(PolicyBooleanNonKey.FirstStartPolicy, false)
+                        showPolicy = false
+                        if (config.appInitialized) refreshOnResume()
+                    }
+                )
+            } else {
+                MainContent()
+            }
         }
     }
 
@@ -630,6 +644,7 @@ class ComposeMainActivity : MetroAppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (preferences.get(PolicyBooleanNonKey.FirstStartPolicy)) return
         if (!config.appInitialized) return
         refreshOnResume()
     }

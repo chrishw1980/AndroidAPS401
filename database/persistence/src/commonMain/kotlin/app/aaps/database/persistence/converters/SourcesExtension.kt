@@ -72,6 +72,7 @@ fun UserEntry.Sources.fromDb(): Sources =
         UserEntry.Sources.OmnipodDash         -> Sources.OmnipodDash
         UserEntry.Sources.EOPatch2            -> Sources.EOPatch2
         UserEntry.Sources.Equil               -> Sources.Equil
+        UserEntry.Sources.Ipele               -> Sources.Ipele
         UserEntry.Sources.Medtrum             -> Sources.Medtrum
         UserEntry.Sources.MDI                 -> Sources.MDI
         UserEntry.Sources.VirtualPump         -> Sources.VirtualPump
@@ -160,6 +161,7 @@ fun Sources.toDb(): UserEntry.Sources =
         Sources.OmnipodDash         -> UserEntry.Sources.OmnipodDash
         Sources.EOPatch2            -> UserEntry.Sources.EOPatch2
         Sources.Equil               -> UserEntry.Sources.Equil
+        Sources.Ipele               -> UserEntry.Sources.Ipele
         Sources.Medtrum             -> UserEntry.Sources.Medtrum
         Sources.MDI                 -> UserEntry.Sources.MDI
         Sources.VirtualPump         -> UserEntry.Sources.VirtualPump

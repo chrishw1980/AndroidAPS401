@@ -265,6 +265,16 @@ class PluginLifetimeWorkScanTest {
             1,
             "readStatus(reason). Same shape and same reasoning as DanaRSPlugin#changePump. SAFE to abandon."
         ),
+        "IpelePumpPlugin.kt#handleHistoryCounts" to Site(
+            1,
+            "After a 100 ms delay it asks the pump for the history batches and completes the deferred. Read-only " +
+                "history commands; cancel only abandons the result, the queued reads still run. SAFE to abandon."
+        ),
+        "IpelePumpPlugin.kt#deliverTreatment" to Site(
+            1,
+            "loadEvents() after the bolus was confirmed and synced. Read-only event download; cancel only abandons " +
+                "the result, the command stays in the queue. SAFE to abandon."
+        ),
         "EquilPumpPlugin.kt#getPumpStatus" to Site(
             2,
             "customCommand(CmdModeAndHistoryGet) and customCommand(CmdDevicesGet) - two launches on adjacent " +

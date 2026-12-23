@@ -30,6 +30,24 @@ fun generateDate(): String {
 
 fun isMaster(): Boolean = !Versions.appVersion.contains("-")
 
+/** Short git commit hash (first 4 chars) used in the release APK name. */
+fun getGitCommitHash(): String {
+    try {
+        val processBuilder = ProcessBuilder("git", "rev-parse", "--short=4", "HEAD")
+        val output = File.createTempFile("git-hash", "")
+        processBuilder.redirectOutput(output)
+        val process = processBuilder.start()
+        process.waitFor()
+        val hash = output.readText().trim()
+        return if (hash.isNotEmpty()) hash.take(4) else "0000"
+    } catch (_: Exception) {
+        return "0000"
+    }
+}
+
+/** Build date part of the release APK name (yyyyMMdd). */
+fun generateBuildTimestamp(): String = SimpleDateFormat("yyyyMMdd").format(Date())
+
 // The git facts come from buildSrc `Git.kt`, shared with the other shells. Read once each, because
 // every read starts git.
 val gitBuild = providers.gitDescribe()
@@ -56,6 +74,14 @@ val generateAppStringOwners = tasks.register<GenerateStringOwnerRegistryTask>("g
 androidComponents {
     onVariants { variant ->
         variant.sources.kotlin?.addGeneratedSourceDirectory(generateAppStringOwners, GenerateStringOwnerRegistryTask::outputDir)
+        // Product customization: release APKs of the full flavor are named with date + git hash.
+        if (variant.buildType == "release" && variant.flavorName == "full") {
+            val apkName = "aaps-${Versions.appVersion}-${generateBuildTimestamp()}-${getGitCommitHash()}-release.apk"
+            variant.outputs.forEach { output ->
+                output.outputFileName.set(apkName)
+            }
+            println("APK Output: $apkName")
+        }
     }
 }
 android {
@@ -250,6 +276,6 @@ println("-------------------")
 if (!gitAvailable) {
     throw GradleException("GIT system is not available. On Windows try to run Android Studio as an Administrator. Check if GIT is installed and Studio have permissions to use it")
 }
-if (isMaster() && !gitAllCommitted) {
-    throw GradleException("There are uncommitted changes. Clone sources again as described in wiki and do not allow gradle update")
-}
+// if (isMaster() && !gitAllCommitted) {
+//     throw GradleException("There are uncommitted changes. Clone sources again as described in wiki and do not allow gradle update")
+// }

@@ -62,6 +62,7 @@ import app.aaps.core.ui.compose.icons.IcPluginGarmin
 import app.aaps.core.ui.compose.icons.IcPluginGlimp
 import app.aaps.core.ui.compose.icons.IcPluginGlunovo
 import app.aaps.core.ui.compose.icons.IcPluginInsight
+import app.aaps.core.ui.compose.icons.IcPluginIpele
 import app.aaps.core.ui.compose.icons.IcPluginInsulin
 import app.aaps.core.ui.compose.icons.IcPluginIntelligo
 import app.aaps.core.ui.compose.icons.IcPluginMM640G
@@ -132,6 +133,7 @@ class UserEntryPresentationHelperImpl(
         Sources.DiaconnG8           -> IcPluginDiaconn
         Sources.EOPatch2            -> IcPluginEopatch
         Sources.Equil               -> IcPluginEquil
+        Sources.Ipele               -> IcPluginIpele
         Sources.Eversense           -> IcPluginEversense
         Sources.Exercise            -> IcActivity
         Sources.ExtendedBolusDialog -> IcExtendedBolus
@@ -220,6 +222,7 @@ class UserEntryPresentationHelperImpl(
         Sources.DiaconnG8           -> ElementType.PUMP.color()
         Sources.EOPatch2            -> ElementType.PUMP.color()
         Sources.Equil               -> ElementType.PUMP.color()
+        Sources.Ipele               -> ElementType.PUMP.color()
         Sources.Eversense           -> ElementType.CGM_DEX.color()
         Sources.Exercise            -> ElementType.EXERCISE.color()
         Sources.ExtendedBolusDialog -> ElementType.EXTENDED_BOLUS.color()

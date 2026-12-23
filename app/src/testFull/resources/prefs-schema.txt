@@ -140,6 +140,9 @@ combov2_verbose_logging|ComboBooleanKey|true
 communication_http_port|GarminIntKey|true
 communication_http|GarminBooleanKey|true
 compose_graphconfig|StringNonKey|true
+currentMaxBasual|IpeleDoubleNonKey|true
+currentMaxBolus|IpeleDoubleNonKey|true
+currentPumpBasalRate|IpeleDoubleNonKey|false
 current_sequence_number|MedtrumIntNonKey|true
 daily_max_insulin|MedtrumIntKey|true
 dana_ble5_pairingkey%s|DanaStringComposedKey|true
@@ -198,6 +201,7 @@ export_log_cloud_enabled|BooleanNonKey|true
 export_log_email_enabled|BooleanNonKey|true
 export_settings_cloud_enabled|BooleanNonKey|true
 export_settings_local_enabled|BooleanNonKey|true
+extendedTime|IpeleLongNonKey|false
 fill_button1|DoubleKey|true
 fill_button2|DoubleKey|true
 fill_button3|DoubleKey|true
@@ -235,6 +239,9 @@ insulin_button_increment_3|DoubleKey|true
 insulin_concentration_enabled|BooleanKey|true
 insulin_configuration|StringNonKey|true
 iob_threshold_percent|IntKey|true
+ipeleAddr|IpeleStringNonKey|false
+ipleleName|IpeleStringNonKey|false
+is_first_start_aaps|PolicyBooleanNonKey|false
 keep_screen_on|BooleanKey|true
 key_autotune_last_run|AutotuneStringKey|true
 key_bolus_storage|StringNonKey|false
@@ -257,6 +264,16 @@ key_equil_tone|EquilIntPreferenceKey|true
 key_reset_boluswizard_percentage_time|IntKey|true
 key_usersuperbolus|BooleanKey|true
 language|StringKey|true
+lastBasualAbsolute|IpeleDoubleNonKey|false
+lastBasualDuration|IpeleLongNonKey|false
+lastBasualPercent|IpeleIntNonKey|false
+lastBasualStart|IpeleLongNonKey|false
+lastBolusPumpId|IpeleLongNonKey|false
+lastCancelExtendsBolusPumpId|IpeleLongNonKey|false
+lastCancelTempBasalPumpId|IpeleLongNonKey|false
+lastExtendsBolusPumpId|IpeleLongNonKey|false
+lastTempBasalPumpId|IpeleLongNonKey|false
+lastTempBasualAbsoluteRate|IpeleDoubleNonKey|false
 last_bolus_amount|MedtrumDoubleNonKey|true
 last_bolus_time|MedtrumLongNonKey|true
 last_cleanup_cutoff|LongNonKey|true
@@ -270,6 +287,8 @@ last_successful_version_check_timestamp|VersionCheckerLongKey|true
 last_vacuum_run|LongNonKey|true
 last_versionchecker_plugin_warning_timestamp|VersionCheckerLongKey|true
 last_versionchecker_warning|VersionCheckerLongKey|true
+lastbolustime|IpeleLongNonKey|false
+lastbolus|IpeleDoubleNonKey|false
 lgsThreshold|UnitDoubleKey|true
 local_profile_data|StringNonKey|true
 local_profile_last_change|LongNonKey|true

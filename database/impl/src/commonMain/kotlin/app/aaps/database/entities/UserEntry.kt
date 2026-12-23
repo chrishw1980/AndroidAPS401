@@ -194,6 +194,7 @@ data class UserEntry(
         OmnipodDash,        //No entry currently
         EOPatch2,
         Equil,
+        Ipele,
         Medtrum,
         MDI,
         VirtualPump,

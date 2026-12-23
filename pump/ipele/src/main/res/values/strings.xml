@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- keys   -->
+    <string name="key_ipele_setting">Ipele Setting</string>
+    <string name="key_ipele_name">ipleleName</string>
+    <string name="key_ipele_addr">ipeleAddr</string>
+    <string name="key_ipele_max_basual">currentMaxBasual</string>
+    <string name="key_ipele_max_bolus">currentMaxBolus</string>
+    <string name="key_ipele_extended_time">extendedTime</string>
+    <string name="commanderror">命令错误</string>
+    <string name="startingbolus">开始输注</string>
+    <string name="waitingforestimatedbolusend">等待输注结束. 剩余 %1$d 秒.</string>
+    <string name="gettingbolusstatus"> 获取输注状态</string>
+    <!-- String   -->
+    <string name="ipele_name" translatable="false">IPELE</string>
+    <string name="ipele__short_name" translatable="false">Ipele</string>
+    <string name="ipele_desc" translatable="false">由艾派乐科技开发的一款蓝牙胰岛素泵</string>
+
+    <string name="getting_pump_battery">电量</string>
+    <string name="getting_pump_reservoirLevel">剩余药量</string>
+    <string name="getting_pump_serialNumber">序列号</string>
+    <string name="getting_pump_firmware">固件号</string>
+    <string name="pump_disconnect">设备断开</string>
+    <string name="inject_ok">输注成功</string>
+    <string name="inject_error_with_disconnect">泵体没有连接，输注失败</string>
+    <string name="inject_error_with_noresponse">命令发送无响应，输注失败</string>
+    <string name="inject_error">输注失败</string>
+    <string name="temp_inject_ok">临时基础设置成功</string>
+    <string name="hardlimit">硬限制</string>
+    <string name="maxvalueinpreferences">在参数选项里的最大值</string>
+    <string name="overview_bolusprogress_delivered">Delivered</string>
+    <string name="overview_bolusprogress_stoped">Stopped</string>
+    <string name="dev_text_name">填入连接设备名</string>
+    <string name="dev_search">查找</string>
+    <string name="dev_connected">已连接设备</string>
+    <string name="dev_con_avilable">可连接设备</string>
+    <string name="rm_device_btn">移除设备</string>
+    <string name="rm_device_success">成功移除设备</string>
+    <string name="bolus_when_infusion_off">输注开关关闭,输注失败</string>
+    <string name="connect_133_error">出现连接错误,请重启AAPS程序以恢复！</string>
+    <string name="ble_busy_try_later">当前设备忙！稍侯再试。</string>
+    <string name="ble_busy_reset">当前设备因命令卡住重置。</string>
+    <string name="history_onload">数据读取中...</string>
+    <string name="pump_software_version">IPELE 软件版本</string>
+    <string name="pump_software_version_no">3.4.2.4cdf</string>
+
+    <!-- other string imigration  -->
+    <string name="danars_pairing">Pairing</string>
+    <string name="danars_no_device_available">No device found so far</string>
+    <string name="danars_pairingok">Pairing OK</string>
+    <string name="danars_pairingtimedout">Pairing timed out</string>
+    <string name="danars_waitingforpairing">Waiting for pairing on pump</string>
+    <string name="key_active_pump_change_timestamp" translatable="false">active_pump_change_timestamp</string>
+    <string name="key_active_pump_type" translatable="false">active_pump_type</string>
+    <string name="key_active_pump_serial_number" translatable="false">active_pump_serial_number</string>
+
+
+    <!-- new Compose UI -->
+    <string name="ipele_status_not_paired">Not paired</string>
+    <string name="ipele_status_connected">Connected</string>
+    <string name="ipele_status_disconnected">Disconnected</string>
+    <string name="ipele_daily_total">%1$.2f U / %2$d U</string>
+    <string name="ipele_daily_total_label">Daily total</string>
+    <string name="ipele_serial_number">Serial number</string>
+    <string name="ipele_firmware">Firmware</string>
+    <string name="ipele_base_basal_label">Base basal rate</string>
+    <string name="ipele_temp_basal_label">Temp basal</string>
+    <string name="ipele_last_bolus_label">Last bolus</string>
+    <string name="ipele_no_devices">No device found so far</string>
+    <string name="ipele_device_name_hint">Device name</string>
+    <string name="ipele_remove_device_title">Remove device</string>
+    <string name="ipele_remove_device_confirm">Remove the paired device?</string>
+    <string name="ipele_removed">Device removed</string>
+
+    <string name="ipele_cancel_pairing_title">Cancel pairing?</string>
+    <string name="ipele_cancel_pairing_message">Pairing will be cancelled.</string>
+    <string name="ipele_history_alarm">Alarm</string>
+    <string name="ipele_history_basalhours">Basal rate</string>
+    <string name="ipele_history_bolus">Bolus</string>
+    <string name="ipele_history_dailyinsulin">Daily total</string>
+
+</resources>

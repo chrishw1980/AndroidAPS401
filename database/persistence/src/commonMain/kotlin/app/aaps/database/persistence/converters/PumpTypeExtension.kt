@@ -44,6 +44,7 @@ fun InterfaceIDs.PumpType.fromDb(): PumpType =
         InterfaceIDs.PumpType.CACHE                       -> PumpType.CACHE
         InterfaceIDs.PumpType.EQUIL                       -> PumpType.EQUIL
         InterfaceIDs.PumpType.CARELEVO                    -> PumpType.CAREMEDI_CARELEVO
+        InterfaceIDs.PumpType.IPELE                       -> PumpType.IPELE
     }
 
 fun PumpType.toDb(): InterfaceIDs.PumpType =
@@ -87,5 +88,6 @@ fun PumpType.toDb(): InterfaceIDs.PumpType =
         PumpType.CACHE                     -> InterfaceIDs.PumpType.CACHE
         PumpType.EQUIL                     -> InterfaceIDs.PumpType.EQUIL
         PumpType.CAREMEDI_CARELEVO         -> InterfaceIDs.PumpType.CARELEVO
+        PumpType.IPELE                     -> InterfaceIDs.PumpType.IPELE
 
     }

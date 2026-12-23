@@ -501,6 +501,23 @@ enum class PumpType(
         maxReservoirReading = 200,
         source = Source.EQuil,
         useHardwareLink = true,
+    ),
+
+    IPELE(
+        description = "IPELE",
+        manufacturer = ManufacturerType.Ipele,
+        model = "Ipele",
+        bolusSize = 0.05,
+        specialBolusSize = null,
+        extendedBolusSettings = DoseSettings(0.05, 30, 8 * 60, 0.1),
+        pumpTempBasalType = PumpTempBasalType.Absolute,
+        tbrSettings = DoseSettings(0.05, 30, 24 * 60, 0.0, 35.0),
+        specialBasalDurations = arrayOf(Capability.BasalRate_Duration30minAllowed, Capability.BasalRate_Duration15minAllowed),
+        baseBasalMinValue = 0.05,
+        baseBasalStep = 0.05,
+        baseBasalSpecialSteps = null,
+        pumpCapability = PumpCapability.IpeleWithHistoryCapabilities,
+        source = Source.Ipele
     );
 
     fun manufacturer() = parent?.manufacturer ?: manufacturer ?: throw IllegalStateException()
@@ -540,7 +557,8 @@ enum class PumpType(
         VirtualPump,
         Unknown,
         EQuil,
-        Carelevo
+        Carelevo,
+        Ipele
     }
 
     companion object {
